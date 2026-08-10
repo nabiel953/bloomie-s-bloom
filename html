@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomie's Bloom | Toko Bunga Segar</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============ CSS RESET & VARIABEL ============ */
+        :root {
+            --rose: #D4849B;
+            --rose-dark: #B8647A;
+            --rose-light: #F8E8EE;
+            --cream: #FFF5F0;
+            --warm-white: #FFFAF7;
+            --brown: #8B5E5E;
+            --brown-dark: #4A3030;
+            --green: #7BA87E;
+            --green-light: #E8F4E8;
+            --gold: #C9A96E;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Poppins', sans-serif;
+            --sidebar-width: 420px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--warm-white);
+            color: var(--brown-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ============ HEADER & NAVIGASI ============ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 250, 247, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 132, 155, 0.2);
+            padding: 0 24px;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--brown-dark);
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--rose), #E8A0B5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(212, 132, 155, 0.4);
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+        .logo-text span {
+            color: var(--rose-dark);
+        }
+
+        /* Navigasi */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--brown);
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 24px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        nav a:hover,
+        nav a.active {
+            background: var(--rose-light);
+            color: var(--rose-dark);
+        }
+
+        /* Tombol keranjang di nav */
+        .cart-nav-btn {
+            position: relative;
+            background: var(--rose);
+            color: #fff !important;
+            border-radius: 50px !important;
+            padding: 8px 18px !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600 !important;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: var(--font);
+            font-size: 0.9rem;
+        }
+        .cart-nav-btn:hover {
+            background: var(--rose-dark) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(212, 132, 155, 0.5);
+        }
+        .cart-count {
+            background: #fff;
+            color: var(--rose-dark);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+        .cart-count.bump {
+            animation: bump 0.35s ease;
+        }
+        @keyframes bump {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.4);
+            }
+            70% {
+                transform: scale(0.85);
+            }
+        }
+
+        /* Hamburger (mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 101;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--brown-dark);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ============ HERO / BERANDA ============ */
+        #beranda {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px;
+            background: linear-gradient(180deg, var(--rose-light) 0%, var(--cream) 40%, var(--warm-white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        #beranda::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 132, 155, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        #beranda::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(122, 168, 126, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+        }
+        .hero-emoji {
+            font-size: 60px;
+            margin-bottom: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero-content h1 span {
+            color: var(--rose-dark);
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--brown);
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--rose);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font);
+            box-shadow: 0 4px 16px rgba(212, 132, 155, 0.4);
+        }
+        .btn-primary:hover {
+            background: var(--rose-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(212, 132, 155, 0.55);
+        }
+
+        /* ============ BAGIAN MENU ============ */
+        #menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--brown);
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        /* Kartu Menu */
+        .menu-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: default;
+            border: 1px solid transparent;
+        }
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(212, 132, 155, 0.25);
+        }
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: var(--rose-light);
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .menu-card:hover .card-img {
+            transform: scale(1.04);
+        }
+        .card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .card-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--brown-dark);
+            line-height: 1.3;
+        }
+        .card-body .desc {
+            font-size: 0.8rem;
+            color: #888;
+            line-height: 1.4;
+            flex: 1;
+        }
+        .card-body .price {
+            font-weight: 700;
+            color: var(--rose-dark);
+            font-size: 1.05rem;
+        }
+        .btn-add-cart {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--rose);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            font-family: var(--font);
+            margin-top: 4px;
+        }
+        .btn-add-cart:hover {
+            background: var(--rose-dark);
+            box-shadow: 0 4px 12px rgba(212, 132, 155, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-add-cart:active {
+            transform: scale(0.95);
+        }
+
+        /* ============ SIDEBAR KERANJANG ============ */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(var(--sidebar-width), 90vw);
+            height: 100vh;
+            background: #fff;
+            z-index: 201;
+            box-shadow: var(--shadow-lg);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-radius: 20px 0 0 20px;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+            line-height: 1;
+        }
+        .btn-close-cart:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cart-empty {
+            text-align: center;
+            color: #aaa;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: #fafafa;
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            transition: var(--transition);
+        }
+        .cart-item:hover {
+            background: #f5f0f2;
+        }
+        .cart-item-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--rose-light);
+        }
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cart-item-info .cart-item-price {
+            font-size: 0.8rem;
+            color: var(--rose-dark);
+            font-weight: 500;
+        }
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-qty button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brown-dark);
+        }
+        .cart-qty button:hover {
+            background: var(--rose-light);
+            border-color: var(--rose);
+        }
+        .cart-qty span {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .btn-delete-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ccc;
+            font-size: 1.1rem;
+            padding: 4px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .btn-delete-item:hover {
+            color: #e74c3c;
+        }
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .cart-total .total-amount {
+            color: var(--rose-dark);
+        }
+        .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            background: var(--rose);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            box-shadow: 0 4px 12px rgba(212, 132, 155, 0.35);
+        }
+        .btn-checkout:hover:not(:disabled) {
+            background: var(--rose-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 132, 155, 0.5);
+        }
+        .btn-checkout:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* ============ TENTANG KAMI ============ */
+        #tentang {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            text-align: center;
+        }
+        #tentang p {
+            color: var(--brown);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        #tentang .info-cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 32px;
+        }
+        #tentang .info-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 24px;
+            flex: 1 1 200px;
+            max-width: 240px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        #tentang .info-card .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        #tentang .info-card h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        #tentang .info-card span {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #fff;
+            border-top: 1px solid #eee;
+            padding: 32px 24px;
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        footer .social-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        footer .social-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+        footer .social-links a:hover {
+            color: var(--rose);
+        }
+        footer .footer-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        footer .footer-info span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ============ MODAL SPIN WHEEL ============ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 24px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .modal .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .wheel-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 20px;
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 32px;
+            color: var(--brown-dark);
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+            pointer-events: none;
+            line-height: 1;
+        }
+        canvas#spinWheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 8px #fff, 0 0 0 12px var(--rose-light), 0 8px 30px rgba(0, 0, 0, 0.2);
+            transition: none;
+        }
+        .btn-spin {
+            padding: 12px 36px;
+            border-radius: 50px;
+            border: none;
+            background: var(--gold);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(201, 169, 110, 0.45);
+        }
+        .btn-spin:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 169, 110, 0.6);
+        }
+        .btn-spin:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .spin-result {
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            min-height: 28px;
+            transition: var(--transition);
+        }
+        .spin-result.win {
+            color: #27ae60;
+        }
+        .spin-result.retry {
+            color: #e67e22;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .btn-outline {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--rose);
+            background: #fff;
+            color: var(--rose-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            font-size: 0.9rem;
+        }
+        .btn-outline:hover {
+            background: var(--rose-light);
+        }
+        .btn-outline:disabled {
+            border-color: #ccc;
+            color: #ccc;
+            cursor: not-allowed;
+            background: #fafafa;
+        }
+        .btn-solid {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            background: var(--rose);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font);
+            font-size: 0.9rem;
+        }
+        .btn-solid:hover {
+            background: var(--rose-dark);
+        }
+
+        /* ============ MODAL KONFIRMASI PESANAN ============ */
+        .order-summary {
+            text-align: left;
+            background: #fafafa;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .order-summary .line-through {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+        .order-summary .discount-line {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .order-summary .final-total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--rose-dark);
+        }
+
+        /* ============ TOAST NOTIFIKASI ============ */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #333;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            animation: slideUp 0.4s ease, fadeOut 0.4s ease 2s forwards;
+            pointer-events: auto;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .toast.success {
+            background: #27ae60;
+        }
+        .toast.error {
+            background: #e74c3c;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .header-inner {
+                height: 60px;
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70vw;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 80px 24px 24px;
+                gap: 4px;
+                box-shadow: var(--shadow-lg);
+                transition: right 0.35s ease;
+                z-index: 99;
+                align-items: stretch;
+            }
+            nav.open {
+                right: 0;
+            }
+            nav a {
+                padding: 12px 16px;
+                font-size: 1rem;
+                border-radius: 12px;
+            }
+            .cart-nav-btn {
+                justify-content: center;
+                margin-top: 8px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 12px;
+            }
+            .card-body {
+                padding: 12px;
+            }
+            .card-body h3 {
+                font-size: 0.9rem;
+            }
+            .card-body .price {
+                font-size: 0.9rem;
+            }
+            .btn-add-cart {
+                font-size: 0.78rem;
+                padding: 8px 12px;
+            }
+            .cart-sidebar {
+                width: 92vw;
+            }
+            .modal {
+                padding: 20px 16px;
+            }
+            .wheel-container {
+                width: 220px;
+                height: 220px;
+            }
+            canvas#spinWheel {
+                box-shadow: 0 0 0 5px #fff, 0 0 0 8px var(--rose-light), 0 4px 20px rgba(0, 0, 0, 0.2);
+            }
+            .wheel-pointer {
+                font-size: 26px;
+                top: -10px;
+            }
+        }
+        @media (max-width: 400px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .card-body h3 {
+                font-size: 0.8rem;
+            }
+            .card-body .desc {
+                font-size: 0.7rem;
+            }
+            .card-body .price {
+                font-size: 0.8rem;
+            }
+            .btn-add-cart {
+                font-size: 0.7rem;
+                padding: 7px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER & NAVIGASI ==================== -->
+    <header id="mainHeader">
+        <div class="header-inner">
+            <a href="#beranda" class="logo" aria-label="Bloomie's Bloom Home">
+                <div class="logo-icon">🌸</div>
+                <div class="logo-text">Bloomie's <span>Bloom</span></div>
+            </a>
+            <!-- Hamburger untuk mobile -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu navigasi">
+                <span></span><span></span><span></span>
+            </button>
+            <!-- Navigasi -->
+            <nav id="mainNav">
+                <a href="#beranda" data-target="beranda">Beranda</a>
+                <a href="#menu" data-target="menu">Menu</a>
+                <a href="#tentang" data-target="tentang">Tentang Kami</a>
+                <!-- Tombol keranjang di navigasi -->
+                <button class="cart-nav-btn" id="cartNavBtn" aria-label="Buka keranjang belanja">
+                    🛒 Keranjang <span class="cart-count" id="cartCountNav">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== BAGIAN BERANDA ==================== -->
+    <section id="beranda">
+        <div class="hero-content">
+            <div class="hero-emoji">💐</div>
+            <h1>Selamat Datang di <span>Bloomie's Bloom</span></h1>
+            <p>Rangkaian bunga segar pilihan untuk setiap momen istimewa. Dari buket romantis hingga dekorasi elegan, kami hadirkan keindahan alam dalam setiap kelopak.</p>
+            <a href="#menu" class="btn-primary">✨ Lihat Koleksi Bunga</a>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN MENU ==================== -->
+    <section id="menu">
+        <h2 class="section-title">🌷 Koleksi Bunga Kami</h2>
+        <p class="section-subtitle">Pilih rangkaian favorit Anda, segar dari kebun terbaik</p>
+        <div class="menu-grid" id="menuGrid">
+            <!-- Kartu menu akan di-render oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN TENTANG KAMI ==================== -->
+    <section id="tentang">
+        <h2 class="section-title">Tentang Kami</h2>
+        <p>Bloomie's Bloom berdiri sejak 2018 dengan misi menghadirkan bunga-bunga segar berkualitas tinggi langsung dari petani lokal. Setiap rangkaian dirangkai dengan cinta dan ketelitian oleh florist berpengalaman.</p>
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="icon">📍</div>
+                <h4>Alamat</h4>
+                <span>Jl. Bunga Indah No. 12, Jakarta Selatan</span>
+            </div>
+            <div class="info-card">
+                <div class="icon">🕐</div>
+                <h4>Jam Operasional</h4>
+                <span>Setiap Hari<br>08:00 - 21:00 WIB</span>
+            </div>
+            <div class="info-card">
+                <div class="icon">📞</div>
+                <h4>Kontak</h4>
+                <span>+62 812-3456-7890<br>halo@bloomiesbloom.id</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="TikTok">🎵</a>
+        </div>
+        <div class="footer-info">
+            <span>📍 Jl. Bunga Indah No. 12, Jakarta Selatan</span>
+            <span>🕐 08:00 - 21:00 WIB</span>
+            <span>📞 +62 812-3456-7890</span>
+        </div>
+        <p>&copy; 2024 Bloomie's Bloom. All rights reserved.</p>
+    </footer>
+
+    <!-- ==================== SIDEBAR KERANJANG ==================== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Keranjang Belanja</h3>
+            <button class="btn-close-cart" id="btnCloseCart" aria-label="Tutup keranjang">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Item keranjang dirender oleh JS -->
+            <div class="cart-empty">Keranjang masih kosong. Yuk, pilih bunga dulu! 🌸</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount" id="cartTotal">Rp 0</span>
+            </div>
+            <button class="btn-checkout" id="btnCheckout" disabled>Lanjutkan ke Pembayaran 🎀</button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL SPIN WHEEL DISKON ==================== -->
+    <div class="modal-overlay" id="spinModalOverlay">
+        <div class="modal" id="spinModal">
+            <h3>🎡 Roda Keberuntungan!</h3>
+            <p class="subtitle">Putar roda dan dapatkan diskon untuk pesanan Anda! (Maksimal 3x putaran)</p>
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <canvas id="spinWheel" width="280" height="280"></canvas>
+            </div>
+            <button class="btn-spin" id="btnSpin">🎯 PUTAR RODA</button>
+            <p class="spin-result" id="spinResult"></p>
+            <p style="font-size:0.8rem;color:#aaa;" id="spinChances">Kesempatan tersisa: 3</p>
+            <div class="modal-actions">
+                <button class="btn-outline" id="btnRetrySpin" disabled>🔄 Putar Lagi</button>
+                <button class="btn-solid" id="btnUseDiscount" disabled>✅ Gunakan Diskon</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI PESANAN ==================== -->
+    <div class="modal-overlay" id="confirmModalOverlay">
+        <div class="modal" id="confirmModal">
+            <h3>📋 Konfirmasi Pesanan</h3>
+            <div class="order-summary" id="orderSummary">
+                <!-- Ringkasan pesanan dirender oleh JS -->
+            </div>
+            <button class="btn-primary" id="btnPayNow">💳 Bayar Sekarang</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL SUKSES ==================== -->
+    <div class="modal-overlay" id="successModalOverlay">
+        <div class="modal" id="successModal">
+            <h3 style="font-size:2rem;">🎉</h3>
+            <h3>Pesanan Berhasil!</h3>
+            <p id="successMessage"></p>
+            <button class="btn-primary" id="btnCloseSuccess">Tutup</button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        (function() {
+            // ============ DATA PRODUK BUNGA (32 item) ============
+            const products = [
+                { id: 1, name: 'Buket Mawar Merah', desc: '12 tangkai mawar merah segar, simbol cinta sejati.',
+                    price: 150000, imgColor: 'e74c3c' },
+                { id: 2, name: 'Buket Mawar Putih', desc: 'Anggun dan suci, cocok untuk wisuda & pernikahan.',
+                    price: 140000, imgColor: 'ecf0f1' },
+                { id: 3, name: 'Buket Lily Putih', desc: 'Lily putih harum dengan sentuhan greenery elegan.', price: 165000,
+                    imgColor: 'f5f5f5' },
+                { id: 4, name: 'Buket Tulip Pink', desc: '10 tangkai tulip pink cantik dari Belanda.', price: 175000,
+                    imgColor: 'f8bbd0' },
+                { id: 5, name: 'Buket Tulip Ungu', desc: 'Tulip ungu langka yang memukau hati.', price: 175000,
+                    imgColor: 'ce93d8' },
+                { id: 6, name: 'Buket Sunflower', desc: '5 tangkai sunflower cerah, pembawa semangat!', price: 120000,
+                    imgColor: 'f9a825' },
+                { id: 7, name: 'Buket Baby Breath', desc: 'Rangkaian baby breath yang manis dan lembut.', price: 95000,
+                    imgColor: 'fafafa' },
+                { id: 8, name: 'Buket Lavender', desc: 'Aroma lavender yang menenangkan, dikeringkan alami.', price: 110000,
+                    imgColor: 'b39ddb' },
+                { id: 9, name: 'Buket Peony Pink', desc: 'Peony pink mewah, favorit para pecinta bunga.', price: 190000,
+                    imgColor: 'f48fb1' },
+                { id: 10, name: 'Buket Hydrangea Biru', desc: 'Hydrangea biru pastel yang memesona.', price: 200000,
+                    imgColor: '90caf9' },
+                { id: 11, name: 'Buket Daisy Putih', desc: 'Kesederhanaan daisy putih yang ceria.', price: 85000,
+                    imgColor: 'ffffff' },
+                { id: 12, name: 'Buket Anggrek Ungu', desc: 'Anggrek dendrobium ungu eksotis & elegan.', price: 250000,
+                    imgColor: 'ab47bc' },
+                { id: 13, name: 'Buket Mawar Pink', desc: 'Mawar pink lembut untuk ungkapan kasih sayang.', price: 150000,
+                    imgColor: 'f8bbd0' },
+                { id: 14, name: 'Buket Campur Romantis', desc: 'Mix mawar, lily & baby breath yang romantis.', price: 180000,
+                    imgColor: 'ef9a9a' },
+                { id: 15, name: 'Buket Bunga Kering', desc: 'Rangkaian bunga kering aestetik, tahan lama.', price: 130000,
+                    imgColor: 'd7ccc8' },
+                { id: 16, name: 'Rangkaian Bunga Meja', desc: 'Centerpiece cantik untuk meja ruang tamu.', price: 225000,
+                    imgColor: 'ffe0b2' },
+                { id: 17, name: 'Buket Calla Lily', desc: 'Calla lily putih elegan untuk momen spesial.', price: 195000,
+                    imgColor: 'fafafa' },
+                { id: 18, name: 'Buket Carnation', desc: '15 tangkai carnation warna-warni penuh ceria.', price: 100000,
+                    imgColor: 'ff8a80' },
+                { id: 19, name: 'Buket Gerbera Orange', desc: 'Gerbera oranye cerah, lambang keceriaan.', price: 115000,
+                    imgColor: 'ffab40' },
+                { id: 20, name: 'Buket Iris Ungu', desc: 'Iris ungu yang memancarkan keanggunan alami.', price: 145000,
+                    imgColor: '7e57c2' },
+                { id: 21, name: 'Buket Ranunculus', desc: 'Ranunculus berlapis-lapis, cantik & romantis.', price: 170000,
+                    imgColor: 'ffccbc' },
+                { id: 22, name: 'Buket Anthurium', desc: 'Anthurium merah mengkilap, berani & unik.', price: 210000,
+                    imgColor: 'd32f2f' },
+                { id: 23, name: 'Buket Dahlia', desc: 'Dahlia besar yang memikat dengan warnanya.', price: 160000,
+                    imgColor: 'ff7043' },
+                { id: 24, name: 'Buket Gardenia', desc: 'Gardenia putih harum semerbak alami.', price: 185000,
+                    imgColor: 'f5f5dc' },
+                { id: 25, name: 'Buket Magnolia', desc: 'Magnolia selatan yang klasik & berkelas.', price: 230000,
+                    imgColor: 'fff9c4' },
+                { id: 26, name: 'Bunga Dalam Kotak', desc: 'Rangkaian premium dalam kotak eksklusif.', price: 275000,
+                    imgColor: 'bcaaa4' },
+                { id: 27, name: 'Buket Edelweis', desc: 'Edelweis abadi, simbol ketulusan abadi.', price: 155000,
+                    imgColor: 'f5f5f0' },
+                { id: 28, name: 'Buket Krisan Putih', desc: 'Krisan putih bersih, cocok untuk segala acara.', price: 90000,
+                    imgColor: 'fafafa' },
+                { id: 29, name: 'Buket Aster', desc: 'Aster ungu kecil yang imut dan menggemaskan.', price: 105000,
+                    imgColor: 'e1bee7' },
+                { id: 30, name: 'Buket Camellia', desc: 'Camellia merah muda, elegan & menawan.', price: 175000,
+                    imgColor: 'f48fb1' },
+                { id: 31, name: 'Buket Protea', desc: 'Protea eksotis nan megah dari Afrika Selatan.', price: 240000,
+                    imgColor: 'ff8a65' },
+                { id: 32, name: 'Buket Wildflower', desc: 'Campuran bunga liar ala pedesaan Eropa.', price: 135000,
+                    imgColor: 'a5d6a7' },
+            ];
+
+            // ============ STATE ============
+            // Keranjang: array of { id, name, price, quantity, imgColor }
+            let cart = [];
+            // Riwayat pesanan
+            let orderHistory = [];
+            // State spin wheel
+            let spinRemaining = 3;
+            let currentDiscount = 0;
+            let isSpinning = false;
+            let spinAngle = 0;
+            let wheelSegments = [];
+            let spinAnimationId = null;
+
+            // ============ DOM ELEMENTS ============
+            const menuGrid = document.getElementById('menuGrid');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalEl = document.getElementById('cartTotal');
+            const cartCountNav = document.getElementById('cartCountNav');
+            const btnCheckout = document.getElementById('btnCheckout');
+            const btnCloseCart = document.getElementById('btnCloseCart');
+            const cartNavBtn = document.getElementById('cartNavBtn');
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mainNav = document.getElementById('mainNav');
+            const mainHeader = document.getElementById('mainHeader');
+            const toastContainer = document.getElementById('toastContainer');
+            const spinModalOverlay = document.getElementById('spinModalOverlay');
+            const spinModal = document.getElementById('spinModal');
+            const spinWheelCanvas = document.getElementById('spinWheel');
+            const btnSpin = document.getElementById('btnSpin');
+            const btnRetrySpin = document.getElementById('btnRetrySpin');
+            const btnUseDiscount = document.getElementById('btnUseDiscount');
+            const spinResultEl = document.getElementById('spinResult');
+            const spinChancesEl = document.getElementById('spinChances');
+            const confirmModalOverlay = document.getElementById('confirmModalOverlay');
+            const orderSummaryEl = document.getElementById('orderSummary');
+            const btnPayNow = document.getElementById('btnPayNow');
+            const successModalOverlay = document.getElementById('successModalOverlay');
+            const successMessage = document.getElementById('successMessage');
+            const btnCloseSuccess = document.getElementById('btnCloseSuccess');
+
+            const ctx = spinWheelCanvas.getContext('2d');
+
+            // ============ LOCAL STORAGE ============
+            function saveCart() {
+                localStorage.setItem('bloomies_cart', JSON.stringify(cart));
+            }
+
+            function loadCart() {
+                const saved = localStorage.getItem('bloomies_cart');
+                if (saved) {
+                    try {
+                        cart = JSON.parse(saved);
+                        // Validasi struktur
+                        if (!Array.isArray(cart)) cart = [];
+                        cart = cart.filter(item =>
+                            item && typeof item.id === 'number' && typeof item.quantity === 'number' && item
+                            .quantity > 0
+                        );
+                    } catch (e) {
+                        cart = [];
+                    }
+                }
+            }
+
+            function saveOrderHistory() {
+                localStorage.setItem('bloomies_orders', JSON.stringify(orderHistory));
+            }
+
+            function loadOrderHistory() {
+                const saved = localStorage.getItem('bloomies_orders');
+                if (saved) {
+                    try {
+                        orderHistory = JSON.parse(saved);
+                        if (!Array.isArray(orderHistory)) orderHistory = [];
+                    } catch (e) {
+                        orderHistory = [];
+                    }
+                }
+            }
+
+            // ============ FORMAT RUPIAH ============
+            function formatRupiah(amount) {
+                return 'Rp ' + amount.toLocaleString('id-ID');
+            }
+
+            // ============ TOAST ============
+            function showToast(message, type = '') {
+                const toast = document.createElement('div');
+                toast.className = 'toast ' + type;
+                toast.textContent = message;
+                toastContainer.appendChild(toast);
+                // Hapus setelah animasi selesai (2.4 detik)
+                setTimeout(() => {
+                    if (toast.parentNode) toast.remove();
+                }, 2500);
+            }
+
+            // ============ RENDER MENU ============
+            function renderMenu() {
+                menuGrid.innerHTML = '';
+                products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'menu-card';
+                    // Placeholder image dari placehold.co dengan warna sesuai
+                    const imgColorHex = product.imgColor.replace('#', '');
+                    const imgSrc =
+                        `https://placehold.co/400x400/${imgColorHex}/ffffff?text=${encodeURIComponent(product.name.split(' ').slice(0,2).join(' '))}`;
+                    card.innerHTML = `
+                        <img class="card-img" src="${imgSrc}" alt="${product.name}" 
+                             onerror="this.style.background='linear-gradient(135deg, #f8e8ee, #fce4ec)'; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect fill=%22%23f8e8ee%22 width=%22400%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2260%22>🌸</text></svg>';">
+                        <div class="card-body">
+                            <h3>${product.name}</h3>
+                            <p class="desc">${product.desc}</p>
+                            <p class="price">${formatRupiah(product.price)}</p>
+                            <button class="btn-add-cart" data-id="${product.id}">🛒 Tambah ke Keranjang</button>
+                        </div>
+                    `;
+                    // Event listener tombol tambah
+                    const btnAdd = card.querySelector('.btn-add-cart');
+                    btnAdd.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        addToCart(product);
+                    });
+                    menuGrid.appendChild(card);
+                });
+            }
+
+            // ============ KERANJANG ============
+            function addToCart(product) {
+                const existing = cart.find(item => item.id === product.id);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1,
+                        imgColor: product.imgColor,
+                    });
+                }
+                saveCart();
+                updateCartUI();
+                showToast(`✅ "${product.name}" ditambahkan ke keranjang!`, 'success');
+                // Bump animasi pada ikon keranjang
+                cartCountNav.classList.remove('bump');
+                void cartCountNav.offsetWidth; // trigger reflow
+                cartCountNav.classList.add('bump');
+            }
+
+            function removeFromCart(productId) {
+                cart = cart.filter(item => item.id !== productId);
+                saveCart();
+                updateCartUI();
+                showToast('🗑️ Item dihapus dari keranjang');
+            }
+
+            function updateCartQty(productId, delta) {
+                const item = cart.find(i => i.id === productId);
+                if (!item) return;
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                    return;
+                }
+                saveCart();
+                updateCartUI();
+            }
+
+            function getCartTotal() {
+                return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            }
+
+            function getCartCount() {
+                return cart.reduce((sum, item) => sum + item.quantity, 0);
+            }
+
+            function updateCartUI() {
+                const count = getCartCount();
+                cartCountNav.textContent = count;
+                const total = getCartTotal();
+                cartTotalEl.textContent = formatRupiah(total);
+                // Enable/disable tombol checkout
+                btnCheckout.disabled = (cart.length === 0);
+
+                // Render item keranjang
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML =
+                        '<div class="cart-empty">Keranjang masih kosong. Yuk, pilih bunga dulu! 🌸</div>';
+                } else {
+                    cartItemsContainer.innerHTML = cart.map(item => {
+                        const imgColorHex = item.imgColor.replace('#', '');
+                        const imgSrc =
+                            `https://placehold.co/100x100/${imgColorHex}/ffffff?text=🌸`;
+                        return `
+                            <div class="cart-item">
+                                <img class="cart-item-img" src="${imgSrc}" alt="${item.name}" 
+                                     onerror="this.style.background='#f8e8ee'; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect fill=%22%23f8e8ee%22 width=%22100%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2230%22>🌸</text></svg>';">
+                                <div class="cart-item-info">
+                                    <h4>${item.name}</h4>
+                                    <span class="cart-item-price">${formatRupiah(item.price)} / item</span>
+                                    <br><small style="color:#888;">Subtotal: ${formatRupiah(item.price * item.quantity)}</small>
+                                </div>
+                                <div class="cart-qty">
+                                    <button class="btn-qty-minus" data-id="${item.id}">−</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="btn-qty-plus" data-id="${item.id}">+</button>
+                                </div>
+                                <button class="btn-delete-item" data-id="${item.id}" title="Hapus">🗑️</button>
+                            </div>
+                        `;
+                    }).join('');
+
+                    // Event listeners untuk tombol qty dan hapus
+                    cartItemsContainer.querySelectorAll('.btn-qty-plus').forEach(btn => {
+                        btn.addEventListener('click', () => updateCartQty(parseInt(btn.dataset.id),
+                        1));
+                    });
+                    cartItemsContainer.querySelectorAll('.btn-qty-minus').forEach(btn => {
+                        btn.addEventListener('click', () => updateCartQty(parseInt(btn.dataset.id), -
+                            1));
+                    });
+                    cartItemsContainer.querySelectorAll('.btn-delete-item').forEach(btn => {
+                        btn.addEventListener('click', () => removeFromCart(parseInt(btn.dataset.id)));
+                    });
+                }
+            }
+
+            // ============ BUKA/TUTUP SIDEBAR KERANJANG ============
+            function openCart() {
+                cartSidebar.classList.add('open');
+                cartOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                // Tutup nav mobile jika terbuka
+                if (mainNav.classList.contains('open')) {
+                    mainNav.classList.remove('open');
+                    hamburgerBtn.classList.remove('active');
+                }
+            }
+
+            function closeCart() {
+                cartSidebar.classList.remove('open');
+                cartOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            cartNavBtn.addEventListener('click', openCart);
+            btnCloseCart.addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            // ============ SPIN WHEEL ============
+            // Segmen roda: [label, diskon%, warna]
+            wheelSegments = [
+                { label: '5%', discount: 5, color: '#FFD1DC' },
+                { label: '10%', discount: 10, color: '#FFE4C4' },
+                { label: '15%', discount: 15, color: '#FFFACD' },
+                { label: '20%', discount: 20, color: '#D4EDDA' },
+                { label: '25%', discount: 25, color: '#D6EAF8' },
+                { label: '30%', discount: 30, color: '#FADBD8' },
+                { label: 'Coba Lagi', discount: 0, color: '#E8E8E8' },
+                { label: '5%', discount: 5, color: '#FFD1DC' },
+            ];
+            const numSegments = wheelSegments.length;
+            const segmentAngle = (2 * Math.PI) / numSegments;
+
+            function drawWheel(rotationAngle) {
+                const w = spinWheelCanvas.width;
+                const h = spinWheelCanvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const radius = w / 2 - 4;
+                ctx.clearRect(0, 0, w, h);
+                // Gambar segmen
+                wheelSegments.forEach((seg, i) => {
+                    const startAngle = rotationAngle + i * segmentAngle;
+                    const endAngle = startAngle + segmentAngle;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.arc(cx, cy, radius, startAngle, endAngle);
+                    ctx.closePath();
+                    ctx.fillStyle = seg.color;
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    // Teks segmen
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    const textAngle = startAngle + segmentAngle / 2;
+                    ctx.rotate(textAngle);
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#4A3030';
+                    ctx.font = 'bold 13px Poppins, sans-serif';
+                    ctx.fillText(seg.label, radius * 0.6, 5);
+                    ctx.restore();
+                });
+                // Lingkaran tengah
+                ctx.beginPath();
+                ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+                ctx.fillStyle = '#fff';
+                ctx.fill();
+                ctx.strokeStyle = '#D4849B';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.fillStyle = '#4A3030';
+                ctx.font = 'bold 10px Poppins, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('🎡', cx, cy + 4);
+            }
+
+            function resetSpinState() {
+                spinRemaining = 3;
+                currentDiscount = 0;
+                spinAngle = 0;
+                isSpinning = false;
+                if (spinAnimationId) {
+                    cancelAnimationFrame(spinAnimationId);
+                    spinAnimationId = null;
+                }
+                drawWheel(spinAngle);
+                spinResultEl.textContent = '';
+                spinResultEl.className = 'spin-result';
+                spinChancesEl.textContent = 'Kesempatan tersisa: 3';
+                btnSpin.disabled = false;
+                btnSpin.textContent = '🎯 PUTAR RODA';
+                btnRetrySpin.disabled = true;
+                btnUseDiscount.disabled = true;
+            }
+
+            function openSpinModal() {
+                resetSpinState();
+                spinModalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSpinModal() {
+                spinModalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+                if (spinAnimationId) {
+                    cancelAnimationFrame(spinAnimationId);
+                    spinAnimationId = null;
+                }
+                isSpinning = false;
+            }
+
+            // Tutup spin modal dengan klik overlay
+            spinModalOverlay.addEventListener('click', function(e) {
+                if (e.target === spinModalOverlay && !isSpinning) {
+                    closeSpinModal();
+                    // Kembalikan keranjang jika user menutup tanpa menggunakan diskon
+                    currentDiscount = 0;
+                }
+            });
+
+            function getSegmentFromAngle(angle) {
+                // Normalisasi angle ke 0 - 2PI
+                let normalized = angle % (2 * Math.PI);
+                if (normalized < 0) normalized += 2 * Math.PI;
+                // Jarum di atas (sudut -PI/2 atau 3PI/2), jadi kita cari segmen yang ada di posisi atas
+                // Posisi jarum: angle = -PI/2 (atau 3PI/2) di koordinat canvas
+                const pointerAngle = (3 * Math.PI) / 2; // arah atas
+                let diff = (pointerAngle - normalized + 2 * Math.PI) % (2 * Math.PI);
+                const segIndex = Math.floor(diff / segmentAngle) % numSegments;
+                return wheelSegments[segIndex];
+            }
+
+            function spinWheel() {
+                if (isSpinning || spinRemaining <= 0) return;
+                isSpinning = true;
+                btnSpin.disabled = true;
+                btnSpin.textContent = '🎰 Berputar...';
+                btnRetrySpin.disabled = true;
+                btnUseDiscount.disabled = true;
+                spinResultEl.textContent = '';
+                spinResultEl.className = 'spin-result';
+
+                // Random: total rotasi (minimal 5 putaran penuh + random)
+                const totalRotation = (5 + Math.random() * 6) * 2 * Math.PI + Math.random() * 2 * Math.PI;
+                const startAngle = spinAngle;
+                const targetAngle = startAngle + totalRotation;
+                const duration = 3000 + Math.random() * 1500; // 3 - 4.5 detik
+                const startTime = performance.now();
+
+                function animateSpin(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    // Easing: ease-out (cubic)
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    spinAngle = startAngle + totalRotation * eased;
+                    drawWheel(spinAngle);
+
+                    if (progress < 1) {
+                        spinAnimationId = requestAnimationFrame(animateSpin);
+                    } else {
+                        // Selesai berputar
+                        spinAngle = targetAngle;
+                        drawWheel(spinAngle);
+                        isSpinning = false;
+                        spinAnimationId = null;
+                        const result = getSegmentFromAngle(spinAngle);
+                        currentDiscount = result.discount;
+                        spinRemaining--;
+                        spinChancesEl.textContent = 'Kesempatan tersisa: ' + spinRemaining;
+
+                        if (result.discount > 0) {
+                            spinResultEl.textContent = '🎉 Selamat! Anda dapat diskon ' + result.label + '!';
+                            spinResultEl.className = 'spin-result win';
+                        } else {
+                            spinResultEl.textContent = '😅 Coba lagi! Tidak ada diskon kali ini.';
+                            spinResultEl.className = 'spin-result retry';
+                            // "Coba Lagi" tidak mengurangi kesempatan (bonus)
+                            spinRemaining++;
+                            spinChancesEl.textContent = 'Kesempatan tersisa: ' + spinRemaining + ' (Coba Lagi gratis!)';
+                        }
+
+                        btnSpin.textContent = '🎯 PUTAR RODA';
+                        if (spinRemaining > 0) {
+                            btnSpin.disabled = false;
+                            btnRetrySpin.disabled = false;
+                        } else {
+                            btnSpin.disabled = true;
+                            btnRetrySpin.disabled = true;
+                        }
+                        btnUseDiscount.disabled = false;
+                    }
+                }
+                spinAnimationId = requestAnimationFrame(animateSpin);
+            }
+
+            // Event listeners spin wheel
+            btnSpin.addEventListener('click', spinWheel);
+            btnRetrySpin.addEventListener('click', () => {
+                if (isSpinning || spinRemaining <= 0) return;
+                // Reset hasil sebelumnya
+                currentDiscount = 0;
+                spinResultEl.textContent = '';
+                spinResultEl.className = 'spin-result';
+                btnRetrySpin.disabled = true;
+                btnUseDiscount.disabled = true;
+                spinWheel();
+            });
+            btnUseDiscount.addEventListener('click', () => {
+                if (isSpinning) return;
+                closeSpinModal();
+                // Lanjut ke konfirmasi pesanan dengan diskon
+                openConfirmModal();
+            });
+
+            // ============ KONFIRMASI PESANAN ============
+            function openConfirmModal() {
+                const total = getCartTotal();
+                const discountAmount = Math.round(total * (currentDiscount / 100));
+                const finalTotal = total - discountAmount;
+
+                let summaryHTML = '<div style="margin-bottom:8px;"><strong>📦 Item Pesanan:</strong></div>';
+                cart.forEach(item => {
+                    summaryHTML +=
+                        `<div>• ${item.name} (x${item.quantity}) - ${formatRupiah(item.price * item.quantity)}</div>`;
+                });
+                summaryHTML += `<hr style="border-color:#eee;margin:10px 0;">`;
+                summaryHTML +=
+                    `<div>Subtotal: <strong>${formatRupiah(total)}</strong></div>`;
+                if (currentDiscount > 0) {
+                    summaryHTML +=
+                        `<div class="discount-line">🎁 Diskon (${currentDiscount}%): <strong>-${formatRupiah(discountAmount)}</strong></div>`;
+                } else {
+                    summaryHTML += `<div style="color:#aaa;">Diskon: 0%</div>`;
+                }
+                summaryHTML +=
+                    `<div class="final-total" style="margin-top:6px;">💰 Total Bayar: <strong>${formatRupiah(finalTotal)}</strong></div>`;
+
+                orderSummaryEl.innerHTML = summaryHTML;
+                confirmModalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+
+                // Simpan total final untuk pembayaran
+                btnPayNow.dataset.finalTotal = finalTotal;
+            }
+
+            function closeConfirmModal() {
+                confirmModalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            confirmModalOverlay.addEventListener('click', function(e) {
+                if (e.target === confirmModalOverlay) {
+                    closeConfirmModal();
+                }
+            });
+
+            // ============ BAYAR SEKARANG ============
+            btnPayNow.addEventListener('click', () => {
+                const finalTotal = parseInt(btnPayNow.dataset.finalTotal) || getCartTotal();
+                const orderNumber = 'BB-' + Date.now().toString(36).toUpperCase().slice(-6);
+                // Simpan riwayat
+                const orderRecord = {
+                    orderNumber,
+                    items: [...cart],
+                    total: finalTotal,
+                    discount: currentDiscount,
+                    date: new Date().toISOString(),
+                };
+                orderHistory.unshift(orderRecord);
+                // Batasi riwayat 20 terakhir
+                if (orderHistory.length > 20) orderHistory = orderHistory.slice(0, 20);
+                saveOrderHistory();
+
+                // Tampilkan sukses
+                successMessage.innerHTML = `
+                    Nomor Pesanan: <strong>#${orderNumber}</strong><br>
+                    Total Dibayar: <strong>${formatRupiah(finalTotal)}</strong><br>
+                    ${currentDiscount > 0 ? `(Termasuk diskon ${currentDiscount}%)` : ''}
+                    <br><br>Silakan tunjukkan nomor pesanan ke kasir. <br>Terima kasih telah berbelanja di Bloomie's Bloom! 🌸
+                `;
+                successModalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+
+                // Kosongkan keranjang
+                cart = [];
+                currentDiscount = 0;
+                saveCart();
+                updateCartUI();
+                closeConfirmModal();
+                closeCart();
+            });
+
+            // Tutup modal sukses
+            btnCloseSuccess.addEventListener('click', () => {
+                successModalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+                // Scroll ke beranda
+                document.getElementById('beranda').scrollIntoView({ behavior: 'smooth' });
+            });
+            successModalOverlay.addEventListener('click', function(e) {
+                if (e.target === successModalOverlay) {
+                    successModalOverlay.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // ============ CHECKOUT BUTTON ============
+            btnCheckout.addEventListener('click', () => {
+                if (cart.length === 0) return;
+                closeCart();
+                // Buka spin wheel
+                openSpinModal();
+            });
+
+            // ============ NAVIGASI SMOOTH SCROLL ============
+            mainNav.querySelectorAll('a[data-target]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.dataset.target;
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    // Tutup nav mobile
+                    if (mainNav.classList.contains('open')) {
+                        mainNav.classList.remove('open');
+                        hamburgerBtn.classList.remove('active');
+                    }
+                });
+            });
+
+            // ============ HAMBURGER MOBILE ============
+            hamburgerBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+                hamburgerBtn.classList.toggle('active');
+                if (mainNav.classList.contains('open')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Tutup nav mobile saat klik di luar
+            document.addEventListener('click', function(e) {
+                if (mainNav.classList.contains('open') &&
+                    !mainNav.contains(e.target) &&
+                    !hamburgerBtn.contains(e.target)) {
+                    mainNav.classList.remove('open');
+                    hamburgerBtn.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // ============ HEADER SCROLL EFFECT ============
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    mainHeader.classList.add('scrolled');
+                } else {
+                    mainHeader.classList.remove('scrolled');
+                }
+            });
+
+            // ============ TUTUP MODAL DENGAN ESC ============
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (successModalOverlay.classList.contains('open')) {
+                        successModalOverlay.classList.remove('open');
+                        document.body.style.overflow = '';
+                    } else if (confirmModalOverlay.classList.contains('open')) {
+                        closeConfirmModal();
+                    } else if (spinModalOverlay.classList.contains('open') && !isSpinning) {
+                        closeSpinModal();
+                        currentDiscount = 0;
+                    } else if (cartSidebar.classList.contains('open')) {
+                        closeCart();
+                    }
+                }
+            });
+
+            // ============ INISIALISASI ============
+            function init() {
+                loadCart();
+                loadOrderHistory();
+                renderMenu();
+                updateCartUI();
+                drawWheel(0);
+                // Jika ada item di keranjang, pastikan tombol checkout enabled
+                btnCheckout.disabled = (cart.length === 0);
+            }
+
+            init();
+            console.log('🌸 Bloomie\'s Bloom siap! Selamat berbelanja bunga segar.');
+        })();
+    </script>
+</body>
+</html>
